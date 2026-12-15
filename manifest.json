@@ -1,0 +1,9 @@
+{
+  "name": "Spotify Queue Manager",
+  "description": "Press Q to add the hovered or selected song/s to the queue, W to play them next, or E to remove them from the queue.",
+  "preview": "preview.png",
+  "main": "queueManager.js",
+  "readme": "README.md",
+  "tags": ["queue", "keyboard", "shortcut"],
+  "authors": [{ "name": "Raiden", "url": "https://github.com/KaidenMcLeod" }]
+}
