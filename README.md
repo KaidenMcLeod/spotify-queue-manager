@@ -14,4 +14,4 @@ Customise the keybinds by clicking your profile icon in the top right, then sele
 
 Requires spicetify, install using spicetify's marketplace.
 
-![Queue manager preview image](https://raw.githubusercontent.com/KaidenMcLeod/spicetify-queue-manager/main/preview.png)
+![Spotify Queue Manager preview image](https://raw.githubusercontent.com/KaidenMcLeod/spotify-queue-manager/main/preview.png)
