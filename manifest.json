@@ -1,6 +1,6 @@
 {
   "name": "Spotify Queue Manager",
-  "description": "Press Q to add the hovered or selected song/s to the queue, W to play them next, or E to remove them from the queue.",
+  "description": "Adds shortcuts for add to queue, play next in queue and remove from queue. By default the keybinds are Q, W and E respectively.",
   "preview": "preview.png",
   "main": "spotifyQueueManager.js",
   "readme": "README.md",
