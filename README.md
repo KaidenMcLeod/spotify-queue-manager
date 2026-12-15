@@ -10,7 +10,7 @@ Adds three queue keyboard shortcuts. Hover over a song and press a keybind, or s
 
 Pressing `E` on a song anywhere else (a playlist, an album, search) removes every copy of it you added to the queue. It leaves the playlist's own upcoming songs alone.
 
-Customise the keybinds by clicking your profile icon in the top right, then select "Queue manager keybinds".
+Customise the keybinds by clicking your profile icon in the top right, then select "Spotify Queue Manager keybinds".
 
 Requires spicetify, install using spicetify's marketplace.
 

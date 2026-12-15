@@ -1,18 +1,18 @@
 // Hover over a song (or select multiple songs) and press a keybind: 'Q' adds to the queue,
 // 'W' plays it next, and 'E' removes it from the queue.
-// Change the keybinds under the profile menu -> "Queue manager keybinds"
-(function queueManager() {
+// Change the keybinds under the profile menu -> "Spotify Queue Manager keybinds"
+(function spotifyQueueManager() {
   const VERSION = "1.0.0";
-  if (window.__queueManager) return; // a second copy of this file is loaded; one is enough
-  window.__queueManager = VERSION;
+  if (window.__spotifyQueueManager) return; // a second copy of this file is loaded; one is enough
+  window.__spotifyQueueManager = VERSION;
 
   const ACTIONS = [
     { id: "add", label: "Add to queue", key: "q", failed: "add to queue" },
     { id: "next", label: "Play next", key: "w", failed: "play that next" },
     { id: "remove", label: "Remove from queue", key: "e", failed: "remove from queue" },
   ];
-  const STORAGE_KEY = "queueManager:keys";
-  const MENU_LABEL = "Queue manager keybinds";
+  const STORAGE_KEY = "spotifyQueueManager:keys";
+  const MENU_LABEL = "Spotify Queue Manager keybinds";
   const QUEUE_ROW = 'li[role="row"][aria-posinset]'; // a row in the queue panel
   const ROW = `[role="row"][aria-rowindex], ${QUEUE_ROW}`; // …or in a playlist, album, search result
   const LIST = '[role="grid"], [role="treegrid"], [role="table"], [role="rowgroup"], [role="listbox"]';
@@ -21,7 +21,7 @@
   const notify = (msg, isError) => {
     const show = window.Spicetify?.showNotification;
     if (show) show(msg, isError);
-    else console.warn("[queue-manager]", msg);
+    else console.warn("[spotify-queue-manager]", msg);
   };
   const attempt = (fn) => {
     try {
@@ -288,7 +288,7 @@
         // Spotify swaps in a new copy of the queue a moment after each change; wait for it
         for (let i = 0; changed && before && i < 20 && attempt(() => p.getQueue()) === before; i++) await sleep(25);
       } catch (err) {
-        console.error("[queue-manager]", err);
+        console.error("[spotify-queue-manager]", err);
         notify(`Couldn't ${action.failed}: ${err?.message ?? err}`, true);
       }
     });
@@ -336,7 +336,7 @@
       const combo = comboFromEvent(e);
       const action = combo && ACTIONS.find((a) => keys[a.id] === combo);
       if (!action) return;
-      if (e.target?.closest?.("[data-queue-manager-settings]")) return; // the boxes that record a new key
+      if (e.target?.closest?.("[data-spotify-queue-manager-settings]")) return; // the boxes that record a new key
       if (isTextField(e.target) && typesText(combo)) return;
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -349,7 +349,7 @@
   const openSettings = () => {
     const S = window.Spicetify;
     const box = document.createElement("div");
-    box.setAttribute("data-queue-manager-settings", "");
+    box.setAttribute("data-spotify-queue-manager-settings", "");
     const field = "width:170px;box-sizing:border-box;padding:10px;font-size:16px;text-align:center;border-radius:4px;border:1px solid #777;background:transparent;color:inherit";
     box.innerHTML = `
       <p style="margin:0 0 12px">Click a box, then press the key or combination you want.</p>
@@ -394,7 +394,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(keys));
       } catch {}
       S.PopupModal.hide();
-      notify(`Queue shortcuts set to ${ACTIONS.map((a) => keys[a.id]).join(", ")}`);
+      notify(`Spotify Queue Manager keybinds set to ${ACTIONS.map((a) => keys[a.id]).join(", ")}`);
     };
     S.PopupModal.display({ title: MENU_LABEL, content: box });
     setTimeout(() => inputs[0].focus(), 50);
@@ -408,7 +408,7 @@
       try {
         new Menu.Item(MENU_LABEL, false, openSettings).register();
       } catch (err) {
-        console.warn("[queue-manager] couldn't add the menu item", err);
+        console.warn("[spotify-queue-manager] couldn't add the menu item", err);
       }
     } else if (tries < 200) setTimeout(() => addMenuItem(tries + 1), 300);
   })();
